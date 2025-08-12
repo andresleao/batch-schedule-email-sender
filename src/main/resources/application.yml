@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: promocoesemail
+  datasource:
+    jdbcUrl: jdbc:mysql://localhost:3306/batch_envio_promocoes?useUnicode=true&characterEncoding=UTF-8&useTimezone=true&serverTimezone=UTC
+    username: root
+    password: senha123
+  batch:
+    job:
+      enabled: false
+    initialize-schema: always
+    jdbc:
+      initialize-schema: always
+  sql:
+    init:
+      mode: always
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: 2e758856d6366b
+    password: 6589cc844ccb4c
+    properties:
+        mail:
+          smtp:
+            auth: true
+            starttls:
+              enable: true
+app:
+  datasource:
+    jdbcUrl: jdbc:mysql://localhost:3306/envio_promocoes_clientes?useUnicode=true&characterEncoding=UTF-8&useTimezone=true&serverTimezone=UTC
+    username: root
+    password: senha123
+logging:
+  level:
+    org.springframework.jdbc: DEBUG
+    org.springframework.batch: DEBUG
+    org.springframework.transaction: DEBUG
+
